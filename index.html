@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Enabled Outpatient Flow Optimizer</title>
+
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #0d6efd;
+      --light-blue: #eaf4ff;
+      --dark-blue: #073b7a;
+      --green: #198754;
+      --orange: #fd7e14;
+      --red: #dc3545;
+      --soft-bg: #f5f9fc;
+    }
+
+    body {
+      background: var(--soft-bg);
+      font-family: Arial, sans-serif;
+      color: #1f2937;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+      color: white;
+      padding: 28px;
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 8px 30px rgba(13, 110, 253, 0.25);
+    }
+
+    .card {
+      border: none;
+      border-radius: 18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+
+    .section-title {
+      font-weight: 700;
+      color: var(--dark-blue);
+      border-left: 5px solid var(--blue);
+      padding-left: 10px;
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .metric {
+      min-height: 120px;
+      border-left: 7px solid var(--blue);
+    }
+
+    .metric.low { border-left-color: var(--green); }
+    .metric.medium { border-left-color: var(--orange); }
+    .metric.high { border-left-color: var(--red); }
+
+    .risk-badge {
+      padding: 10px 16px;
+      border-radius: 999px;
+      color: white;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .low-risk { background: var(--green); }
+    .medium-risk { background: var(--orange); }
+    .high-risk { background: var(--red); }
+
+    .result-panel {
+      display: none;
+    }
+
+    .recommendation-box {
+      background: var(--light-blue);
+      border-left: 6px solid var(--blue);
+      padding: 16px;
+      border-radius: 14px;
+    }
+
+    .alert-risk {
+      background: #fff0f0;
+      border-left: 6px solid var(--red);
+      color: #842029;
+      padding: 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .small-muted {
+      font-size: 0.9rem;
+      color: #6c757d;
+    }
+
+    .footer-note {
+      color: #6c757d;
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 20px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero mb-4">
+    <div class="container-fluid">
+      <h1 class="fw-bold mb-1">AI-Enabled Outpatient Flow Optimizer</h1>
+      <p class="mb-0">Risk Stratification System for Patient, Physician, and Hospital Flow Factors</p>
+    </div>
+  </header>
+
+  <main class="container-fluid px-4">
+
+    <!-- Clinical Guideline Framework -->
+    <section class="card p-4 mb-4">
+      <h3 class="fw-bold text-primary mb-3">Clinical Guideline Framework</h3>
+
+      <p class="mb-2">
+        This risk stratification model is supported by internationally recognized clinical and operational frameworks:
+      </p>
+
+      <ul class="mb-3">
+        <li>
+          <strong>World Health Organization (WHO)</strong> –
+          Patient safety principles and healthcare quality standards.
+        </li>
+        <li>
+          <strong>Emergency Severity Index (ESI)</strong> –
+          Clinical triage prioritization model adapted for outpatient flow and urgency screening.
+        </li>
+        <li>
+          <strong>National Institute for Health and Care Excellence (NICE)</strong> –
+          Evidence-based clinical decision-making, patient prioritization, and waiting time management.
+        </li>
+      </ul>
+
+      <div class="recommendation-box">
+        <p class="mb-2"><strong>Framework Approach:</strong> Hybrid model combining:</p>
+        <ul class="mb-0">
+          <li>Clinical urgency through triage-based prioritization.</li>
+          <li>Operational risk through hospital workflow and bottleneck analysis.</li>
+          <li>Patient safety through AI-supported decision making and human validation.</li>
+        </ul>
+      </div>
+
+      <p class="small-muted mt-3 mb-0">
+        Note: This system is designed as a Clinical Decision Support (CDS) tool. Final action should be validated by a doctor, nurse, or clinic administrator before implementation.
+      </p>
+    </section>
+
+    <!-- FAIR Level 4 Compatibility Framework -->
+    <section class="card p-4 mb-4">
+      <h3 class="fw-bold text-primary mb-3">FAIR Level 4 Data Compatibility Framework</h3>
+      <p class="mb-2">
+        The application supports FAIR Level 4 readiness by making assessment outputs structured, traceable, reusable, and exportable without changing the risk scoring or stratification logic.
+      </p>
+
+      <div class="row g-3">
+        <div class="col-md-3">
+          <div class="recommendation-box h-100">
+            <h6 class="fw-bold text-primary">Findable</h6>
+            <p class="mb-0 small-muted">Each assessment includes a unique assessment ID, timestamp, patient ID, specialty, and risk category.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="recommendation-box h-100">
+            <h6 class="fw-bold text-primary">Accessible</h6>
+            <p class="mb-0 small-muted">Assessment data is stored locally in the browser and can be exported as structured JSON for review or audit.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="recommendation-box h-100">
+            <h6 class="fw-bold text-primary">Interoperable</h6>
+            <p class="mb-0 small-muted">Outputs use consistent field names for patient, physician, hospital, score, waiting time, recommendation, and human review.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="recommendation-box h-100">
+            <h6 class="fw-bold text-primary">Reusable</h6>
+            <p class="mb-0 small-muted">Metadata includes app version, framework references, data dictionary, provenance, and decision-support disclaimer.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="small-muted mt-3 mb-0">
+        FAIR note: The system uses standardized, documented data fields and export-ready JSON to support secondary analysis, audit trails, and future integration with hospital information systems.
+      </p>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="mb-4">
+      <div class="row g-3">
+        <div class="col-md-2">
+          <div class="card metric">
+            <div class="card-body">
+              <h6>Total Assessments</h6>
+              <h2 id="totalAssessments">0</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-2">
+          <div class="card metric low">
+            <div class="card-body">
+              <h6>Low Risk</h6>
+              <h2 id="lowCount">0</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-2">
+          <div class="card metric medium">
+            <div class="card-body">
+              <h6>Medium Risk</h6>
+              <h2 id="mediumCount">0</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-2">
+          <div class="card metric high">
+            <div class="card-body">
+              <h6>High Risk</h6>
+              <h2 id="highCount">0</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-2">
+          <div class="card metric">
+            <div class="card-body">
+              <h6>Average Score</h6>
+              <h2 id="avgScore">0</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-2">
+          <div class="card metric">
+            <div class="card-body">
+              <h6>Common Bottleneck</h6>
+              <p id="commonBottleneck" class="mb-0 small-muted">No data yet</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form -->
+    <section class="card p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div>
+          <h3 class="fw-bold text-primary mb-1">Risk Assessment Form</h3>
+          <p class="small-muted mb-0">0 = favorable factor, 1 = unfavorable factor</p>
+        </div>
+        <button class="btn btn-outline-primary" onclick="loadSampleData()">Load Sample Test Data</button>
+      </div>
+
+      <form id="riskForm">
+        <!-- Patient -->
+        <h4 class="section-title">A. Patient Risk Factors</h4>
+        <div class="row g-3 mb-4">
+          <div class="col-md-3">
+            <label>Patient Name</label>
+            <input type="text" id="patientName" class="form-control" required>
+          </div>
+
+          <div class="col-md-3">
+            <label>Patient ID</label>
+            <input type="text" id="patientId" class="form-control" required>
+          </div>
+
+          <div class="col-md-2">
+            <label>Age</label>
+            <input type="number" id="age" class="form-control" required>
+          </div>
+
+          <div class="col-md-2">
+            <label>Mobility Status</label>
+            <select id="mobility" class="form-select">
+              <option>Normal</option>
+              <option>Wheelchair</option>
+              <option>Stretcher</option>
+            </select>
+          </div>
+
+          <div class="col-md-2">
+            <label>Disease Status</label>
+            <select id="disease" class="form-select">
+              <option>Routine</option>
+              <option>Chronic</option>
+              <option>Acute</option>
+              <option>Emergency</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label>Previous Hospital Visits</label>
+            <select id="previousVisits" class="form-select">
+              <option>No</option>
+              <option>Yes</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label>Distance from Hospital</label>
+            <select id="distance" class="form-select">
+              <option>Near</option>
+              <option>Far</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label>No-show History</label>
+            <select id="noShow" class="form-select">
+              <option>No</option>
+              <option>Yes</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label>Arrival Status</label>
+            <select id="arrival" class="form-select">
+              <option>On time</option>
+              <option>Late</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Physician -->
+        <h4 class="section-title">B. Physician Risk Factors</h4>
+        <div class="row g-3 mb-4">
+          <div class="col-md-3">
+            <label>Physician Name</label>
+            <input type="text" id="physicianName" class="form-control" required>
+          </div>
+
+          <div class="col-md-3">
+            <label>Specialty</label>
+            <select id="specialty" class="form-select" required>
+              <option value="">Select Specialty</option>
+              <option>Internal Medicine</option>
+              <option>Cardiology</option>
+              <option>Endocrinology</option>
+              <option>Diabetes Clinic</option>
+              <option>Nephrology</option>
+              <option>Gastroenterology</option>
+              <option>Hepatology</option>
+              <option>Pulmonology / Chest Clinic</option>
+              <option>Neurology</option>
+              <option>Neurosurgery</option>
+              <option>Orthopedics</option>
+              <option>Rheumatology</option>
+              <option>General Surgery</option>
+              <option>Vascular Surgery</option>
+              <option>Urology</option>
+              <option>ENT</option>
+              <option>Ophthalmology</option>
+              <option>Dermatology</option>
+              <option>Pediatrics</option>
+              <option>Neonatology</option>
+              <option>Obstetrics & Gynecology</option>
+              <option>Oncology</option>
+              <option>Hematology</option>
+              <option>Psychiatry</option>
+              <option>Family Medicine</option>
+              <option>Geriatrics</option>
+              <option>Dental / Oral Medicine</option>
+              <option>Pain Clinic</option>
+              <option>Nutrition Clinic</option>
+              <option>Physiotherapy / Rehabilitation</option>
+              <option>Pre-Anesthesia Clinic</option>
+              <option>Radiology Follow-up</option>
+              <option>Laboratory Medicine Follow-up</option>
+              <option>Infectious Disease</option>
+              <option>Allergy & Immunology</option>
+              <option>Emergency Follow-up Clinic</option>
+            </select>
+          </div>
+
+          <div class="col-md-2">
+            <label>Patients Today</label>
+            <input type="number" id="patientsToday" class="form-control" required>
+          </div>
+
+          <div class="col-md-2">
+            <label>Physician Workload</label>
+            <select id="workload" class="form-select">
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+            </select>
+          </div>
+
+          <div class="col-md-2">
+            <label>Consultation Duration</label>
+            <select id="consultation" class="form-select">
+              <option>Normal</option>
+              <option>Long</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label>Physician Time Orientation</label>
+            <select id="timeOrientation" class="form-select">
+              <option>Good</option>
+              <option>Delayed</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label>Physicians Available</label>
+            <input type="number" id="physiciansAvailable" class="form-control" required>
+          </div>
+        </div>
+
+        <!-- Hospital -->
+        <h4 class="section-title">C. Hospital / Operational Risk Factors</h4>
+        <div class="row g-3 mb-4">
+          <div class="col-md-3">
+            <label>Appointment Time</label>
+            <input type="time" id="appointmentTime" class="form-control" required>
+          </div>
+
+          <div class="col-md-3">
+            <label>Peak Hour</label>
+            <select id="peakHour" class="form-select">
+              <option>No</option>
+              <option>Yes</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label>Reception Performance</label>
+            <select id="reception" class="form-select">
+              <option>Good</option>
+              <option>Delayed</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label>Nursing Assessment</label>
+            <select id="nursing" class="form-select">
+              <option>Available</option>
+              <option>Delayed</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label>Waiting Area</label>
+            <select id="waitingArea" class="form-select">
+              <option>Good</option>
+              <option>Crowded</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label>Electronic Queue System</label>
+            <select id="electronicQueue" class="form-select">
+              <option>Active</option>
+              <option>Not active</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label>Pre-consultation Room</label>
+            <select id="preConsultation" class="form-select">
+              <option>Available</option>
+              <option>Delayed</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg">Calculate Risk</button>
+        <button type="button" class="btn btn-outline-secondary btn-lg" onclick="resetAll()">Reset</button>
+      </form>
+    </section>
+
+    <!-- Results -->
+    <section id="resultPanel" class="result-panel card p-4 mb-4">
+      <h3 class="fw-bold text-primary mb-3">Risk Stratification Result</h3>
+
+      <div id="alertBox" class="alert-risk mb-3"></div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-3">
+          <div class="card bg-light">
+            <div class="card-body">
+              <h6>Patient Score</h6>
+              <h2 id="patientScore">0</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card bg-light">
+            <div class="card-body">
+              <h6>Physician Score</h6>
+              <h2 id="physicianScore">0</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card bg-light">
+            <div class="card-body">
+              <h6>Hospital Score</h6>
+              <h2 id="hospitalScore">0</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card bg-light">
+            <div class="card-body">
+              <h6>Total Score</h6>
+              <h2 id="totalScore">0</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5>Final Risk Level</h5>
+          <span id="riskLevel" class="risk-badge low-risk">Low Risk</span>
+          <p class="mt-3"><strong>Predicted Waiting Time:</strong> <span id="waitingTime">0</span> minutes</p>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="recommendation-box">
+            <p><strong>Patient Details:</strong> <span id="patientDetails"></span></p>
+            <p><strong>Flow Impact:</strong> <span id="flowImpact"></span></p>
+            <p><strong>AI Recommendation:</strong> <span id="aiRecommendation"></span></p>
+          </div>
+          <button type="button" class="btn btn-outline-primary mt-3" onclick="downloadFairJson()">Download FAIR Level 4 JSON</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Human-in-the-loop -->
+    <section id="reviewPanel" class="result-panel card p-4 mb-4">
+      <h3 class="fw-bold text-primary mb-3">Human-in-the-Loop Review</h3>
+      <p class="small-muted">Doctor, nurse, or admin validates the AI recommendation before final action.</p>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label>Reviewer Role</label>
+          <select id="reviewerRole" class="form-select">
+            <option>Nurse / Reception Staff</option>
+            <option>Doctor</option>
+            <option>Admin</option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label>Decision</label>
+          <select id="humanDecision" class="form-select">
+            <option>Approve AI Recommendation</option>
+            <option>Reject AI Recommendation</option>
+            <option>Modify AI Recommendation</option>
+          </select>
+        </div>
+
+        <div class="col-md-12">
+          <label>Modified Action / Comment</label>
+          <textarea id="humanComment" class="form-control" rows="3" placeholder="Example: Reassign patient to another available physician and notify patient by SMS."></textarea>
+        </div>
+
+        <div class="col-md-12">
+          <button class="btn btn-success" onclick="saveHumanReview()">Save Human Decision</button>
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <h5>Saved Human Review</h5>
+        <div id="savedReview" class="alert alert-secondary">No human decision saved yet.</div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Standalone HTML application | Data saved locally in browser localStorage
+    </div>
+  </main>
+
+  <script>
+    let assessments = JSON.parse(localStorage.getItem("assessments")) || [];
+    let currentAssessment = null;
+
+    function value(id) {
+      return document.getElementById(id).value;
+    }
+
+    function risk(condition) {
+      return condition ? 1 : 0;
+    }
+
+    function calculateRiskScore() {
+      const age = Number(value("age"));
+      const physiciansAvailable = Number(value("physiciansAvailable"));
+
+      let patientScore = 0;
+      patientScore += risk(age >= 65);
+      patientScore += risk(["Wheelchair", "Stretcher"].includes(value("mobility")));
+      patientScore += risk(["Acute", "Emergency"].includes(value("disease")));
+      patientScore += risk(value("previousVisits") === "Yes");
+      patientScore += risk(value("distance") === "Far");
+      patientScore += risk(value("noShow") === "Yes");
+      patientScore += risk(value("arrival") === "Late");
+
+      let physicianScore = 0;
+      physicianScore += risk(value("workload") === "High");
+      physicianScore += risk(value("consultation") === "Long");
+      physicianScore += risk(value("timeOrientation") === "Delayed");
+      physicianScore += risk(physiciansAvailable <= 1);
+
+      let hospitalScore = 0;
+      hospitalScore += risk(value("peakHour") === "Yes");
+      hospitalScore += risk(value("reception") === "Delayed");
+      hospitalScore += risk(value("nursing") === "Delayed");
+      hospitalScore += risk(value("waitingArea") === "Crowded");
+      hospitalScore += risk(value("electronicQueue") === "Not active");
+      hospitalScore += risk(value("preConsultation") === "Delayed");
+
+      const totalScore = patientScore + physicianScore + hospitalScore;
+
+      let predictedWaitingTime = 25 + (totalScore * 8);
+      if (value("peakHour") === "Yes") predictedWaitingTime += 10;
+      if (value("workload") === "High") predictedWaitingTime += 10;
+      if (value("waitingArea") === "Crowded") predictedWaitingTime += 8;
+
+      let riskLevel = "";
+      let riskClass = "";
+      let flowImpact = "";
+      let recommendation = "";
+
+      if (totalScore <= 4) {
+        riskLevel = "Low Risk";
+        riskClass = "low-risk";
+        flowImpact = "Normal outpatient flow with minimal expected delay.";
+        recommendation = "Keep normal queue flow, send confirmation message, continue routine monitoring, and no urgent intervention is required.";
+      } else if (totalScore <= 7) {
+        riskLevel = "Medium Risk";
+        riskClass = "medium-risk";
+        flowImpact = "Moderate delay probability; patient flow should be monitored.";
+        recommendation = "Monitor waiting time, apply minor queue adjustment, notify staff to observe patient flow, prepare backup appointment slot if delay increases, and send patient update if waiting time increases.";
+      } else {
+        riskLevel = "High Risk";
+        riskClass = "high-risk";
+        flowImpact = "High probability of bottleneck, long waiting time, and physician workload pressure.";
+        recommendation = "Trigger urgent dashboard alert, prioritize patient if clinically appropriate, reassign patient to another available physician if possible, adjust appointment schedule dynamically, notify patient by SMS/WhatsApp, and escalate to nurse or clinic coordinator for human review.";
+      }
+
+      const alertText = (totalScore >= 8 || predictedWaitingTime > 90)
+        ? "High outpatient flow-risk case detected. Please review queue priority, physician workload, and possible reassignment."
+        : "";
+
+      const bottlenecks = [];
+      if (value("workload") === "High") bottlenecks.push("High physician workload");
+      if (value("peakHour") === "Yes") bottlenecks.push("Peak hour");
+      if (value("waitingArea") === "Crowded") bottlenecks.push("Crowded waiting area");
+      if (value("arrival") === "Late") bottlenecks.push("Late arrival");
+      if (value("consultation") === "Long") bottlenecks.push("Long consultation");
+
+      return {
+        id: Date.now(),
+        timestamp: new Date().toLocaleString(),
+        patientName: value("patientName"),
+        patientId: value("patientId"),
+        age,
+        physicianName: value("physicianName"),
+        specialty: value("specialty"),
+        patientScore,
+        physicianScore,
+        hospitalScore,
+        totalScore,
+        predictedWaitingTime,
+        riskLevel,
+        riskClass,
+        flowImpact,
+        recommendation,
+        alertText,
+        bottlenecks,
+        fairMetadata: {
+          fairLevel: "Level 4",
+          applicationName: "AI-Enabled Outpatient Flow Optimizer",
+          applicationVersion: "2.0-guideline-fair",
+          frameworkReferences: ["WHO patient safety principles", "Emergency Severity Index triage logic", "NICE clinical prioritization guidance"],
+          dataDictionary: {
+            patientScore: "Sum of unfavorable patient flow-risk factors using existing 0/1 logic",
+            physicianScore: "Sum of unfavorable physician workload factors using existing 0/1 logic",
+            hospitalScore: "Sum of unfavorable hospital/operational factors using existing 0/1 logic",
+            totalScore: "Patient score + physician score + hospital score",
+            predictedWaitingTime: "Operational waiting-time estimate generated from the existing application formula",
+            riskLevel: "Low, Medium, or High risk according to the existing application thresholds",
+            humanReview: "Doctor, nurse, or admin validation decision after AI recommendation"
+          },
+          provenance: {
+            createdBy: "Standalone browser application",
+            storageMode: "localStorage",
+            decisionSupportStatus: "Clinical Decision Support; final action requires human validation"
+          }
+        },
+        humanReview: null
+      };
+    }
+
+    document.getElementById("riskForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const result = calculateRiskScore();
+      currentAssessment = result;
+
+      assessments.push(result);
+      localStorage.setItem("assessments", JSON.stringify(assessments));
+
+      displayResult(result);
+      updateDashboard();
+
+      document.getElementById("resultPanel").style.display = "block";
+      document.getElementById("reviewPanel").style.display = "block";
+
+      window.scrollTo({
+        top: document.getElementById("resultPanel").offsetTop - 20,
+        behavior: "smooth"
+      });
+    });
+
+    function displayResult(result) {
+      document.getElementById("patientScore").innerText = result.patientScore;
+      document.getElementById("physicianScore").innerText = result.physicianScore;
+      document.getElementById("hospitalScore").innerText = result.hospitalScore;
+      document.getElementById("totalScore").innerText = result.totalScore;
+      document.getElementById("waitingTime").innerText = result.predictedWaitingTime;
+
+      const badge = document.getElementById("riskLevel");
+      badge.innerText = result.riskLevel;
+      badge.className = "risk-badge " + result.riskClass;
+
+      document.getElementById("patientDetails").innerText =
+        `${result.patientName} (${result.patientId}), Age ${result.age}, Physician: ${result.physicianName}, Specialty: ${result.specialty}`;
+
+      document.getElementById("flowImpact").innerText = result.flowImpact;
+      document.getElementById("aiRecommendation").innerText = result.recommendation;
+
+      const alertBox = document.getElementById("alertBox");
+      if (result.alertText) {
+        alertBox.innerText = result.alertText;
+        alertBox.style.display = "block";
+      } else {
+        alertBox.style.display = "none";
+      }
+
+      document.getElementById("savedReview").innerText =
+        result.humanReview ? `${result.humanReview.role}: ${result.humanReview.decision} — ${result.humanReview.comment}` : "No human decision saved yet.";
+    }
+
+    function saveHumanReview() {
+      if (!currentAssessment) {
+        alert("Please calculate risk first.");
+        return;
+      }
+
+      const review = {
+        role: value("reviewerRole"),
+        decision: value("humanDecision"),
+        comment: value("humanComment") || "No comment added.",
+        reviewedAt: new Date().toLocaleString()
+      };
+
+      currentAssessment.humanReview = review;
+
+      assessments = assessments.map(item =>
+        item.id === currentAssessment.id ? currentAssessment : item
+      );
+
+      localStorage.setItem("assessments", JSON.stringify(assessments));
+
+      document.getElementById("savedReview").innerHTML =
+        `<strong>${review.role}</strong> selected <strong>${review.decision}</strong><br>
+         Comment: ${review.comment}<br>
+         Time: ${review.reviewedAt}`;
+
+      updateDashboard();
+    }
+
+    function updateDashboard() {
+      const total = assessments.length;
+      const low = assessments.filter(a => a.riskLevel === "Low Risk").length;
+      const medium = assessments.filter(a => a.riskLevel === "Medium Risk").length;
+      const high = assessments.filter(a => a.riskLevel === "High Risk").length;
+      const avg = total ? (assessments.reduce((sum, a) => sum + a.totalScore, 0) / total).toFixed(1) : 0;
+
+      document.getElementById("totalAssessments").innerText = total;
+      document.getElementById("lowCount").innerText = low;
+      document.getElementById("mediumCount").innerText = medium;
+      document.getElementById("highCount").innerText = high;
+      document.getElementById("avgScore").innerText = avg;
+
+      const allBottlenecks = assessments.flatMap(a => a.bottlenecks || []);
+      const counts = {};
+      allBottlenecks.forEach(b => counts[b] = (counts[b] || 0) + 1);
+
+      let common = "No data yet";
+      let max = 0;
+
+      for (const item in counts) {
+        if (counts[item] > max) {
+          max = counts[item];
+          common = item;
+        }
+      }
+
+      document.getElementById("commonBottleneck").innerText = common;
+    }
+
+    function loadSampleData() {
+      document.getElementById("patientName").value = "Ahmed Hassan";
+      document.getElementById("patientId").value = "P-10001";
+      document.getElementById("age").value = 72;
+      document.getElementById("mobility").value = "Wheelchair";
+      document.getElementById("disease").value = "Acute";
+      document.getElementById("previousVisits").value = "Yes";
+      document.getElementById("distance").value = "Far";
+      document.getElementById("noShow").value = "No";
+      document.getElementById("arrival").value = "Late";
+
+      document.getElementById("physicianName").value = "Dr. Sarah Ali";
+      document.getElementById("specialty").value = "Internal Medicine";
+      document.getElementById("patientsToday").value = 28;
+      document.getElementById("workload").value = "High";
+      document.getElementById("consultation").value = "Long";
+      document.getElementById("timeOrientation").value = "Delayed";
+      document.getElementById("physiciansAvailable").value = 1;
+
+      document.getElementById("appointmentTime").value = "11:30";
+      document.getElementById("peakHour").value = "Yes";
+      document.getElementById("reception").value = "Good";
+      document.getElementById("nursing").value = "Delayed";
+      document.getElementById("waitingArea").value = "Crowded";
+      document.getElementById("electronicQueue").value = "Active";
+      document.getElementById("preConsultation").value = "Delayed";
+    }
+
+    function downloadFairJson() {
+      if (!currentAssessment) {
+        alert("Please calculate risk first.");
+        return;
+      }
+
+      const exportPayload = {
+        fairLevel: "Level 4",
+        exportedAt: new Date().toISOString(),
+        recordType: "OutpatientFlowRiskAssessment",
+        assessment: currentAssessment
+      };
+
+      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `FAIR_Level_4_Assessment_${currentAssessment.patientId || currentAssessment.id}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function resetAll() {
+      document.getElementById("riskForm").reset();
+      document.getElementById("resultPanel").style.display = "none";
+      document.getElementById("reviewPanel").style.display = "none";
+      currentAssessment = null;
+    }
+
+    updateDashboard();
+  </script>
+</body>
+</html>
